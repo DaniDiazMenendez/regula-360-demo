@@ -14,6 +14,7 @@ const cases = [
 ];
 const reviewed = new Set();
 const opened = new Set();
+let reportUrl = null;
 
 function showView(name) {
   if (!Object.hasOwn(views, name)) name = 'resumen';
@@ -154,6 +155,13 @@ function reportText(container, tag, text) {
 }
 
 function renderReport() {
+  if (reportUrl) {
+    URL.revokeObjectURL(reportUrl);
+    reportUrl = null;
+    document.getElementById('report-download').hidden = true;
+    document.getElementById('report-download').removeAttribute('href');
+    document.getElementById('report-status').textContent = 'El contenido cambió. Generá nuevamente el PDF.';
+  }
   const preview = document.getElementById('report-preview');
   const selected = new Set([...document.querySelectorAll('.report-choices input:checked')].map(input => input.value));
   preview.replaceChildren();
@@ -187,14 +195,28 @@ function renderReport() {
   }
   const exportButton = document.getElementById('export-report');
   exportButton.disabled = selected.size === 0;
-  if (selected.size === 0) reportText(preview, 'p', 'Seleccioná al menos una sección para preparar el informe.');
+  if (selected.size === 0) {
+    reportText(preview, 'p', 'Seleccioná al menos una sección para preparar el informe.');
+    document.getElementById('report-status').textContent = 'Seleccioná al menos una sección para generar el informe.';
+  } else if (!reportUrl && document.getElementById('report-status').textContent.startsWith('Seleccioná al menos')) {
+    document.getElementById('report-status').textContent = 'Seleccioná las secciones y generá tu informe.';
+  }
 }
 
 document.querySelectorAll('.report-choices input, #report-title, #report-narrative, #report-notes').forEach(input => input.addEventListener('input', renderReport));
 document.getElementById('print-report').addEventListener('click', () => showView('informe'));
 document.getElementById('export-report').addEventListener('click', () => {
   renderReport();
-  const area = document.getElementById('print-area');
-  area.replaceChildren(...[...document.getElementById('report-preview').childNodes].map(node => node.cloneNode(true)));
-  window.print();
+  try {
+    if (typeof window.createReportPdf !== 'function') throw new Error('No se pudo cargar el generador de PDF.');
+    const blob = window.createReportPdf(document.getElementById('report-preview'));
+    reportUrl = URL.createObjectURL(blob);
+    const link = document.getElementById('report-download');
+    link.href = reportUrl;
+    link.hidden = false;
+    document.getElementById('report-status').textContent = 'Informe generado. Descargá el PDF con el enlace siguiente.';
+  } catch (error) {
+    console.error('Error al generar el informe PDF:', error);
+    document.getElementById('report-status').textContent = 'No se pudo generar el PDF. Volvé a cargar la página e intentá nuevamente.';
+  }
 });

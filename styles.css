@@ -9,3 +9,4 @@
 .report-layout>*{min-width:0}
 @media(max-width:1050px){.assistant-body{display:block}.report-layout{grid-template-columns:minmax(0,1fr)}.report-preview-head{flex-wrap:wrap}}
 @media(max-width:700px){.report-preview-card,.report-settings .card{padding:16px}.report-paper{padding:14px}.report-preview-head .btn{white-space:normal}}
+.report-generate{width:100%;margin-top:8px;white-space:normal}.report-status{font-size:10px;line-height:1.5;color:#71829a}.report-download:not([hidden]){display:block;color:#2469d9;font-size:12px;font-weight:750;padding:10px 12px;border:1px solid #cfe0f8;border-radius:7px;background:#f2f7ff;text-align:center}.report-download:hover{text-decoration:underline}

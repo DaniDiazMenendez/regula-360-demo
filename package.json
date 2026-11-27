@@ -1,0 +1,14 @@
+{
+  "name": "regula-360-demo",
+  "private": true,
+  "scripts": {
+    "build:pdf": "esbuild pdf-export.js --bundle --minify --target=es2020 --outfile=pdf-bundle.js --legal-comments=linked"
+  },
+  "dependencies": {
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

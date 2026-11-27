@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111f32">
   <title>Regula 360 | Inteligencia regulatoria</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="pdf-bundle.js?v=1"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <div class="demo-banner"><span class="live-dot"></span> DEMO INTERACTIVA <span class="banner-divider">/</span> Datos ficticios · Sin conexión a sistemas reales <span class="banner-right">No ingresar información confidencial</span></div>
@@ -52,7 +53,7 @@
         <section class="view" id="advertencias"><div class="section-intro"><span class="overline">REVISIÓN Y EVIDENCIA / 05</span><h1>De la alerta a <em>la acción.</em></h1><p>Revisá cada caso con su regla y tratamiento sugerido. Las decisiones en esta demo no modifican el reporte.</p></div><div class="warning-summary"><div><strong>2</strong><span>casos de ejemplo</span></div><div><strong>2</strong><span>reglas activadas</span></div><div><strong id="review-count">0 / 2</strong><span>marcados como revisados</span></div><div><strong>Humana</strong><span>decisión final</span></div></div><div class="cases" id="cases"></div><div class="finish-card"><div><strong id="finish-title">Revisión pendiente</strong><p id="finish-text">Abrí cada caso y marcá su revisión para completar el recorrido de la demo.</p></div><button class="btn btn-primary" id="download-csv">↓ &nbsp; Descargar casos de ejemplo</button></div><p class="tiny">La revisión solo vive en esta página mientras permanezca abierta. No se envía, guarda ni aprueba ningún archivo regulatorio.</p></section>
 
         <section class="view" id="informe">
-          <div class="section-intro"><span class="overline">TU INFORME / 06</span><h1>Armá el informe <em>a tu manera.</em></h1><p>Elegí qué incluir, editá la lectura propuesta y previsualizá el resultado antes de imprimirlo o guardarlo como PDF.</p></div>
+          <div class="section-intro"><span class="overline">TU INFORME / 06</span><h1>Armá el informe <em>a tu manera.</em></h1><p>Elegí las secciones, editá la lectura y generá tu propio PDF a partir de los datos de ejemplo.</p></div>
           <div class="report-layout">
             <div class="report-settings">
               <article class="card"><span class="overline">01 / PERSONALIZÁ</span><h3>Configuración del informe</h3>
@@ -67,9 +68,12 @@
                 <label class="field-label" for="report-narrative">Lectura ejecutiva editable</label><p class="tiny field-hint">Propuesta simulada; revisala y adaptala antes de compartir.</p><textarea id="report-narrative" class="field report-narrative" rows="6" maxlength="2000">La cartera presenta una variación neta positiva de $ 6.500 MM. Los nuevos créditos impulsan el crecimiento, mientras que las amortizaciones y los eventos judiciales explican gran parte de las disminuciones. La cuadratura no presenta diferencias; existen dos advertencias para revisar.</textarea>
                 <label class="field-label" for="report-notes">Observaciones propias <span>(opcional)</span></label><textarea id="report-notes" class="field" rows="3" maxlength="2000" placeholder="Agregá una observación para tu informe de ejemplo"></textarea>
                 <p class="tiny">Los cambios se conservan solo mientras esta página permanezca abierta. No ingreses información confidencial.</p>
+                <button class="btn btn-primary report-generate" id="export-report">✦ &nbsp; Generar mi informe en PDF</button>
+                <p class="report-status" id="report-status" role="status">Seleccioná las secciones y generá tu informe.</p>
+                <a class="report-download" id="report-download" download="regula360-informe-ejemplo.pdf" hidden>↓ Descargar PDF generado</a>
               </article>
             </div>
-            <article class="card report-preview-card"><div class="report-preview-head"><div><span class="overline">02 / VISTA PREVIA EN VIVO</span><h3>Así quedará tu informe</h3></div><button class="btn btn-primary" id="export-report">↓ &nbsp; Imprimir / guardar PDF</button></div><p class="tiny">La impresión usa las secciones y los textos que ves aquí. La revisión normativa sigue siendo humana.</p><div id="report-preview" class="report-paper" aria-live="polite"></div></article>
+            <article class="card report-preview-card"><div class="report-preview-head"><div><span class="overline">02 / VISTA PREVIA EN VIVO</span><h3>Así quedará tu informe</h3></div></div><p class="tiny">El PDF usa las secciones y los textos que ves aquí. La revisión normativa sigue siendo humana.</p><div id="report-preview" class="report-paper" aria-live="polite"></div></article>
           </div>
         </section>
 
@@ -79,6 +83,5 @@
     </main>
     <aside class="assistant" aria-label="Asistente de análisis"><div class="assistant-head"><div class="assistant-logo">✦</div><div><strong>Asistente Clara</strong><small><span></span> Acompañando tu revisión</small></div><span class="assistant-tag">DEMO</span></div><div class="assistant-body"><div class="assistant-intro"><span>✦</span><p>Hola, soy Clara.<br><strong>Te ayudo a entender este corte.</strong></p><small>Podés escribirme sobre los datos ficticios. Reconozco algunos temas y respondo con ejemplos predefinidos; no soy un modelo conectado.</small></div><div class="chat-log" id="chat-log" aria-live="polite"></div><div class="prompt-label">PROBÁ PREGUNTAR</div><div class="prompts"><button data-question="variacion">¿Qué explica la variación neta? <span>↗</span></button><button data-question="advertencias">¿Qué debo revisar primero? <span>↗</span></button><button data-question="cuadratura">¿Cómo está la cuadratura? <span>↗</span></button></div><form id="chat-form" class="chat-form"><label for="chat-input">Escribí tu pregunta</label><textarea id="chat-input" class="field" rows="3" maxlength="500" required placeholder="Ej.: ¿qué pasó con tarjetas?"></textarea><button type="submit" class="btn btn-primary">Preguntar a Clara →</button><small>Solo datos de ejemplo. No ingreses información confidencial.</small></form></div><div class="assistant-foot"><p>✦ &nbsp; Asistencia simulada, no un modelo conectado.</p><span>La decisión final siempre es humana.</span></div></aside>
   </div>
-  <div id="print-area" class="print-only"></div>
 </body>
 </html>
