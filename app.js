@@ -4,6 +4,7 @@ const views = {
   cartera: 'Comparación de cartera',
   controles: 'Controles y cuadratura',
   advertencias: 'Advertencias',
+  informe: 'Armar mi informe',
   arquitectura: 'Arquitectura de referencia'
 };
 
@@ -56,32 +57,82 @@ function renderCases() {
   document.getElementById('metric-progress').textContent = `${reviewed.size} de 2 revisadas en demo`;
   document.getElementById('finish-title').textContent = reviewed.size === cases.length ? 'Recorrido de revisión completado' : 'Revisión pendiente';
   document.getElementById('finish-text').textContent = reviewed.size === cases.length ? 'Revisaste ambos ejemplos. Esto no aprueba ni modifica el archivo regulatorio.' : 'Abrí cada caso y marcá su revisión para completar el recorrido de la demo.';
+  renderReport();
 }
 renderCases();
 
 const answers = {
   variacion: { question: '¿Qué explica la variación neta?', answer: 'Los nuevos créditos aportan + $ 96.500 MM; las amortizaciones restan $ 64.200 MM y los eventos judiciales $ 42.900 MM. Con los demás flujos, el neto es + $ 6.500 MM.', source: 'Análisis de variaciones', view: 'variaciones' },
   advertencias: { question: '¿Qué debo revisar primero?', answer: 'Hay 2 casos de ejemplo: un signo distinto al patrón esperado y una regla funcional pendiente. Revisá la evidencia y confirmá el tratamiento con el equipo normativo.', source: 'Advertencias', view: 'advertencias' },
-  cuadratura: { question: '¿Cómo está la cuadratura?', answer: 'El detalle y el RDC20 simulado muestran + $ 6.500 MM cada uno: la diferencia es $ 0. Esto no reemplaza la revisión de las 2 advertencias.', source: 'Controles y cuadratura', view: 'controles' }
+  cuadratura: { question: '¿Cómo está la cuadratura?', answer: 'El detalle y el RDC20 simulado muestran + $ 6.500 MM cada uno: la diferencia es $ 0. Esto no reemplaza la revisión de las 2 advertencias.', source: 'Controles y cuadratura', view: 'controles' },
+  cartera: { answer: 'En la comparación de cartera, comerciales sube $ 4.800 MM, consumo $ 1.400 MM y vivienda $ 1.200 MM. Tarjetas baja $ 800 MM y cupos $ 100 MM. La demo no informa las causas por cartera.', source: 'Comparación de cartera', view: 'cartera' },
+  tarjetas: { answer: 'En la cartera de tarjetas, el stock base es $ 198.500 MM y el actual $ 197.700 MM: una disminución de $ 800 MM. La demo no informa la causa de esa variación.', source: 'Comparación de cartera', view: 'cartera' },
+  comerciales: { answer: 'En créditos comerciales, el stock base es $ 420.000 MM y el actual $ 424.800 MM, con un aumento de $ 4.800 MM. Es el mayor incremento entre las carteras mostradas.', source: 'Comparación de cartera', view: 'cartera' },
+  consumo: { answer: 'En créditos de consumo, el stock base es $ 285.000 MM y el actual $ 286.400 MM: un aumento de $ 1.400 MM. La demo no informa la causa de esa variación.', source: 'Comparación de cartera', view: 'cartera' },
+  vivienda: { answer: 'En créditos de vivienda, el stock base es $ 640.000 MM y el actual $ 641.200 MM: un aumento de $ 1.200 MM. La demo no informa la causa de esa variación.', source: 'Comparación de cartera', view: 'cartera' },
+  cupos: { answer: 'En cupos, el stock base es $ 76.000 MM y el actual $ 75.900 MM: una disminución de $ 100 MM. También hay un caso de advertencia de signo en esta categoría.', source: 'Comparación de cartera', view: 'cartera' },
+  excluidos: { answer: 'Los controles de ejemplo muestran 145 registros no reportables, excluidos con carácter informativo. No se muestran sus datos individuales en esta demo.', source: 'Controles y cuadratura', view: 'controles' },
+  controles: { answer: 'La demo muestra cuadratura sin diferencias, 0 duplicados, 2 advertencias funcionales y 145 registros no reportables. Los resultados son ilustrativos y requieren revisión humana.', source: 'Controles y cuadratura', view: 'controles' },
+  eventos: { answer: 'La demo muestra 8 eventos de prescripción o liquidación, 3 ventas de cartera y 1 compra de cartera. Los eventos judiciales del análisis de flujos representan una disminución de $ 42.900 MM.', source: 'Comparación de cartera', view: 'cartera' },
+  actividad: { answer: 'Nuevos créditos, amortización y eventos judiciales representan en conjunto el 83,3% de la actividad de ejemplo, calculada sobre aumentos y disminuciones por $ 244.300 MM.', source: 'Análisis de variaciones', view: 'variaciones' },
+  informe: { answer: 'Podés elegir las secciones, editar la lectura y agregar observaciones en «Armar mi informe». La vista previa se actualiza y podés imprimirla o guardarla como PDF.', source: 'Armar mi informe', view: 'informe' }
 };
-document.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => {
-  const answer = answers[button.dataset.question];
+
+function answerQuestion(message, answer) {
   const log = document.getElementById('chat-log');
-  log.replaceChildren();
   const question = document.createElement('div');
   question.className = 'chat-question';
-  question.textContent = answer.question;
+  question.textContent = message;
   const response = document.createElement('div');
   response.className = 'chat-answer';
   const text = document.createElement('p');
-  text.textContent = answer.answer;
-  const source = document.createElement('button');
-  source.className = 'text-btn';
-  source.textContent = `Ver fuente: ${answer.source} →`;
-  source.addEventListener('click', () => showView(answer.view));
-  response.append(text, source);
+  text.textContent = answer ? answer.answer : 'No puedo responder esa pregunta con esta simulación. Probá consultar por variaciones, cartera, advertencias, controles, cuadratura o el informe.';
+  response.append(text);
+  if (answer) {
+    const source = document.createElement('button');
+    source.className = 'text-btn';
+    source.textContent = `Ver fuente: ${answer.source} →`;
+    source.addEventListener('click', () => showView(answer.view));
+    response.append(source);
+  }
   log.append(question, response);
+  response.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function findAnswer(message) {
+  const text = message.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const topics = [
+    ['informe', /\b(informe|reporte|pdf|imprimir)\b/],
+    ['excluidos', /\b(excluid\w*|no reportables?|no reportar)\b/],
+    ['advertencias', /\b(advertencia\w*|alerta\w*|excepcion\w*|revisar|revision|adv-0[12])\b/],
+    ['cuadratura', /\b(cuadratura|cuadra\w*|diferencia\w*)\b/],
+    ['controles', /\b(control\w*|duplicad\w*|bloqueante\w*|validacion\w*)\b/],
+    ['tarjetas', /\btarjetas?\b/],
+    ['comerciales', /\bcomercial(es)?\b/],
+    ['consumo', /\bconsumo\b/],
+    ['vivienda', /\bvivienda\b/],
+    ['cupos', /\bcupos?\b/],
+    ['eventos', /\b(eventos? especiales?|prescripcion|liquidacion|ventas? de cartera|compra de cartera)\b/],
+    ['cartera', /\b(cartera|stock|concentracion|credito comercial)\b/],
+    ['actividad', /\b(actividad|porcentaje|participacion|concentracion de flujos)\b/],
+    ['variacion', /\b(variacion\w*|net[oa]|flujo\w*|amortizacion\w*|judicial\w*|aument\w*|disminuc\w*|credito\w*)\b/]
+  ];
+  const match = topics.find(([, pattern]) => pattern.test(text));
+  return match ? answers[match[0]] : null;
+}
+
+document.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => {
+  const answer = answers[button.dataset.question];
+  answerQuestion(answer.question, answer);
 }));
+document.getElementById('chat-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const input = document.getElementById('chat-input');
+  const message = input.value.trim();
+  if (!message) return;
+  answerQuestion(message, findAnswer(message));
+  input.value = '';
+});
 
 document.getElementById('download-csv').addEventListener('click', () => {
   const rows = [['ID', 'Regla', 'Crédito', 'Monto de ejemplo', 'Acción sugerida', 'Revisado en demo'], ...cases.map(item => [item.id, item.rule, item.credit, item.amount, item.action, reviewed.has(item.id) ? 'Sí' : 'No'])];
@@ -96,13 +147,54 @@ document.getElementById('download-csv').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-document.getElementById('print-report').addEventListener('click', () => {
+function reportText(container, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  container.append(element);
+}
+
+function renderReport() {
+  const preview = document.getElementById('report-preview');
+  const selected = new Set([...document.querySelectorAll('.report-choices input:checked')].map(input => input.value));
+  preview.replaceChildren();
+  reportText(preview, 'h1', document.getElementById('report-title').value.trim() || 'Informe de revisión RDC20 · Ejemplo');
+  reportText(preview, 'p', 'DEMO · Datos ficticios. No constituye un informe regulatorio ni una aprobación.');
+  if (selected.has('resumen')) {
+    reportText(preview, 'h2', 'Resumen ejecutivo');
+    reportText(preview, 'p', 'Aumentos: $ 125.400 MM · Disminuciones: $ 118.900 MM · Variación neta: + $ 6.500 MM.');
+    reportText(preview, 'p', document.getElementById('report-narrative').value.trim() || 'Sin lectura ejecutiva.');
+  }
+  for (const [id, title] of [['variaciones', 'Análisis de variaciones'], ['cartera', 'Comparación de cartera'], ['controles', 'Controles y cuadratura']]) {
+    if (!selected.has(id)) continue;
+    reportText(preview, 'h2', title);
+    if (id === 'controles') reportText(preview, 'p', 'Detalle: $ 6.500 MM · RDC20: $ 6.500 MM · Diferencia: $ 0.');
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-wrap';
+    wrapper.append(document.querySelector(`#${id} table`).cloneNode(true));
+    preview.append(wrapper);
+  }
+  if (selected.has('advertencias')) {
+    reportText(preview, 'h2', 'Advertencias de ejemplo');
+    reportText(preview, 'p', `Marcadas como revisadas en esta sesión: ${reviewed.size} de ${cases.length}. Esta marca no modifica ni aprueba el reporte.`);
+    const list = document.createElement('ul');
+    for (const item of cases) reportText(list, 'li', `${item.id} · ${item.rule} · ${item.action} · ${reviewed.has(item.id) ? 'Revisado en demo' : 'Pendiente'}`);
+    preview.append(list);
+  }
+  const notes = document.getElementById('report-notes').value.trim();
+  if (notes) {
+    reportText(preview, 'h2', 'Observaciones');
+    reportText(preview, 'p', notes);
+  }
+  const exportButton = document.getElementById('export-report');
+  exportButton.disabled = selected.size === 0;
+  if (selected.size === 0) reportText(preview, 'p', 'Seleccioná al menos una sección para preparar el informe.');
+}
+
+document.querySelectorAll('.report-choices input, #report-title, #report-narrative, #report-notes').forEach(input => input.addEventListener('input', renderReport));
+document.getElementById('print-report').addEventListener('click', () => showView('informe'));
+document.getElementById('export-report').addEventListener('click', () => {
+  renderReport();
   const area = document.getElementById('print-area');
-  area.innerHTML = `<h1>Informe de revisión RDC20 · Ejemplo</h1><p>DEMO · Datos ficticios. No constituye un informe regulatorio ni una aprobación.</p>
-    <h2>Resumen ejecutivo</h2><p>Aumentos: $ 125.400 MM · Disminuciones: $ 118.900 MM · Variación neta: + $ 6.500 MM.</p><p>Los nuevos créditos impulsan el crecimiento; las amortizaciones y eventos judiciales explican gran parte de las disminuciones. Narrativa de ejemplo, no generada por un modelo conectado.</p>
-    <h2>Variaciones</h2>${document.querySelector('#variaciones table').outerHTML}
-    <h2>Comparación de cartera</h2>${document.querySelector('#cartera table').outerHTML}
-    <h2>Controles y cuadratura</h2><p>Detalle: $ 6.500 MM · RDC20: $ 6.500 MM · Diferencia: $ 0.</p>${document.querySelector('#controles table').outerHTML}
-    <h2>Advertencias de ejemplo</h2><p>Marcadas como revisadas en esta sesión: ${reviewed.size} de ${cases.length}. Esta marca no modifica ni aprueba el reporte.</p><table><thead><tr><th>ID</th><th>Regla</th><th>Acción</th><th>Revisión en demo</th></tr></thead><tbody>${cases.map(item => `<tr><td>${item.id}</td><td>${item.rule}</td><td>${item.action}</td><td>${reviewed.has(item.id) ? 'Revisado' : 'Pendiente'}</td></tr>`).join('')}</tbody></table>`;
+  area.replaceChildren(...[...document.getElementById('report-preview').childNodes].map(node => node.cloneNode(true)));
   window.print();
 });
