@@ -89,7 +89,7 @@ document.getElementById('download-csv').addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'neoredec-casos-ejemplo.csv';
+  link.download = 'regula360-casos-ejemplo.csv';
   document.body.append(link);
   link.click();
   link.remove();
