@@ -7,7 +7,7 @@
   <title>Regula 360 | Inteligencia regulatoria</title>
   <link rel="stylesheet" href="styles.css?v=3">
   <script defer src="pdf-bundle.js?v=1"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <div class="demo-banner"><span class="live-dot"></span> DEMO INTERACTIVA <span class="banner-divider">/</span> Datos ficticios · Sin conexión a sistemas reales <span class="banner-right">No ingresar información confidencial</span></div>
@@ -78,13 +78,9 @@
         </section>
 
         <section class="view" id="arquitectura">
-          <div class="section-intro"><span class="overline">DE LA DEMO A LA SOLUCIÓN / 07</span><h1>Dos caminos para <em>datos confiables e IA.</em></h1><p>Arquitecturas de referencia para conectar los resultados regulatorios con la experiencia de Regula 360. Seleccioná una alternativa para recorrerla.</p></div>
-          <div class="arch-selector" aria-label="Elegir arquitectura de referencia">
-            <button type="button" class="arch-option active" data-architecture="fabric" aria-pressed="true"><span>OPCIÓN 01</span><strong>Con Microsoft Fabric</strong><small>Plataforma SaaS y producto de datos gobernado</small></button>
-            <button type="button" class="arch-option" data-architecture="azure" aria-pressed="false"><span>OPCIÓN 02</span><strong>Azure sin Fabric</strong><small>Servicios Azure componibles y datos gobernados</small></button>
-          </div>
+          <div class="section-intro"><span class="overline">DE LA DEMO A LA SOLUCIÓN / 07</span><h1>Datos confiables e IA <em>con Microsoft Fabric.</em></h1><p>Arquitectura de referencia para conectar los resultados regulatorios con la experiencia de Regula 360.</p></div>
           <div id="arch-fabric" class="arch-variant">
-            <div class="arch-variant-head"><div><span class="overline purple">OPCIÓN 01 / MICROSOFT FABRIC</span><h2>Un producto de datos listo para consumir</h2><p>Fabric reúne la integración, el almacenamiento y la preparación analítica; Regula 360 consume únicamente resultados autorizados.</p></div><span class="pill">SaaS + Azure</span></div>
+            <div class="arch-variant-head"><div><span class="overline purple">MICROSOFT FABRIC</span><h2>Un producto de datos listo para consumir</h2><p>Fabric reúne la integración, el almacenamiento y la preparación analítica; Regula 360 consume únicamente resultados autorizados.</p></div><span class="pill">SaaS + Azure</span></div>
             <div class="arch-pipeline">
               <article><span class="arch-step">01 / ORIGEN</span><h3>Fuentes regulatorias</h3><p>Detalle del corte, RDC20, catálogos y resultados del sistema regulatorio existente.</p><small>Sistema de origen y motor normativo</small></article>
               <article><span class="arch-step">02 / INGESTA</span><h3>Fabric Data Factory</h3><p>Pipelines incorporan los datos del corte y registran lote, fecha y fuente.</p><small>Conectividad a validar con el cliente</small></article>
@@ -95,21 +91,9 @@
             <div class="arch-product"><strong>Producto de datos: corte RDC20</strong><span>Incluye variaciones, stocks, resultados de controles y excepciones; publica versión del corte, procedencia y responsable. No sustituye el archivo regulatorio ni su motor de reglas.</span></div>
             <div class="arch-fit"><strong>Cuándo evaluarla</strong><span>Si la organización busca una plataforma integrada para múltiples productos de datos y analítica, y dispone de capacidad Fabric.</span></div>
           </div>
-          <div id="arch-azure" class="arch-variant" hidden>
-            <div class="arch-variant-head"><div><span class="overline">OPCIÓN 02 / AZURE SIN FABRIC</span><h2>Una plataforma componible en Azure</h2><p>Servicios independientes para integrar, procesar y servir los mismos resultados regulatorios, sin depender de Fabric.</p></div><span class="pill">Servicios Azure</span></div>
-            <div class="arch-pipeline">
-              <article><span class="arch-step">01 / ORIGEN</span><h3>Fuentes regulatorias</h3><p>Detalle del corte, RDC20, catálogos y resultados del sistema regulatorio existente.</p><small>Sistema de origen y motor normativo</small></article>
-              <article><span class="arch-step">02 / INGESTA</span><h3>Azure Data Factory</h3><p>Orquesta la carga por corte, registra la ejecución e incorpora los archivos y resultados.</p><small>Conectividad a validar con el cliente</small></article>
-              <article class="arch-data"><span class="arch-step">03 / DATOS Y CÁLCULOS</span><h3>ADLS Gen2 + Azure Databricks</h3><p>Data Lake almacena datos por capas; Databricks aplica transformaciones y controles determinísticos, con resultados versionados.</p><small>Bronze / Silver / Gold · Delta</small></article>
-              <article><span class="arch-step">04 / CONSUMO</span><h3>Azure SQL + API</h3><p>Una proyección de resultados Gold se publica en Azure SQL Database para consulta; la API expone solo lo autorizado.</p><small>Azure App Service o Azure Container Apps</small></article>
-              <article class="arch-ai-card"><span class="arch-step">05 / ASISTENCIA Y REVISIÓN</span><h3>Microsoft Foundry + aplicación</h3><p>La API envía al modelo datos mínimos autorizados. La IA propone explicaciones; el analista revisa y prepara el informe.</p><small>Modelo desplegado en Microsoft Foundry</small></article>
-            </div>
-            <div class="arch-product"><strong>Producto de datos: corte RDC20</strong><span>Gold mantiene los resultados curados y Azure SQL sirve una copia para la aplicación. La fuente de verdad y la sincronización deben quedar explícitas y versionadas.</span></div>
-            <div class="arch-fit"><strong>Cuándo evaluarla</strong><span>Si se requiere mayor control sobre los servicios o ya existen Data Factory, Data Lake y Databricks; implica gestionar integración y operación entre servicios.</span></div>
-          </div>
-          <div class="arch-cross"><span class="overline">TRANSVERSAL A AMBAS OPCIONES</span><h2>Seguridad, gobierno y responsabilidad</h2><div class="arch-cross-grid"><div><strong>Identidad y acceso</strong><p>Microsoft Entra ID, roles y mínimo privilegio; identidades administradas donde se admitan. Acceso privado y cifrado según capacidades y configuración de cada servicio.</p></div><div><strong>Secretos y monitoreo</strong><p>Azure Key Vault para secretos; Azure Monitor y Application Insights para la aplicación y sus integraciones, con registros sin datos sensibles innecesarios.</p></div><div><strong>Gobierno de datos</strong><p>Microsoft Purview para catálogo y linaje donde esté integrado; controles de clasificación, retención y auditoría validados para cada plataforma.</p></div><div><strong>IA con supervisión</strong><p>Se envían datos mínimos y autorizados al modelo. Cálculos y reglas son determinísticos; la IA no aprueba ni envía reportes al regulador.</p></div></div></div>
+          <div class="arch-cross"><span class="overline">CONTROLES TRANSVERSALES</span><h2>Seguridad, gobierno y responsabilidad</h2><div class="arch-cross-grid"><div><strong>Identidad y acceso</strong><p>Microsoft Entra ID, roles y mínimo privilegio; identidades administradas donde se admitan. Acceso privado y cifrado según capacidades y configuración de cada servicio.</p></div><div><strong>Secretos y monitoreo</strong><p>Azure Key Vault para secretos; Azure Monitor y Application Insights para la aplicación y sus integraciones, con registros sin datos sensibles innecesarios.</p></div><div><strong>Gobierno de datos</strong><p>Microsoft Purview para catálogo y linaje donde esté integrado; controles de clasificación, retención y auditoría validados para cada plataforma.</p></div><div><strong>IA con supervisión</strong><p>Se envían datos mínimos y autorizados al modelo. Cálculos y reglas son determinísticos; la IA no aprueba ni envía reportes al regulador.</p></div></div></div>
           <div class="architecture-note">Diseño conceptual, no implementado ni conectado a esta demo. Definir región, costos, licencias/capacidad, conectividad privada, residencia y políticas de datos con Neosoft y la entidad. Power BI puede añadirse para analítica; no es necesario para la aplicación.</div>
-          <div class="arch-references">Referencias Microsoft: <a href="https://learn.microsoft.com/es-es/fabric/onelake/onelake-overview" target="_blank" rel="noopener noreferrer">OneLake</a> · <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/data/architecture-fabric-data-lake-unify-data-platform" target="_blank" rel="noopener noreferrer">Arquitectura con Fabric</a> · <a href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/reference" target="_blank" rel="noopener noreferrer">Lakehouse en Azure</a></div>
+          <div class="arch-references">Referencias Microsoft: <a href="https://learn.microsoft.com/es-es/fabric/onelake/onelake-overview" target="_blank" rel="noopener noreferrer">OneLake</a> · <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/data/architecture-fabric-data-lake-unify-data-platform" target="_blank" rel="noopener noreferrer">Arquitectura con Fabric</a></div>
         </section>
       </div>
       <footer>Regula 360 · Experiencia conceptual <span>Diseñada para conversaciones de negocio · Datos ficticios</span></footer>
