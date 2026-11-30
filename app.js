@@ -34,6 +34,16 @@ document.querySelectorAll('[data-view], [data-go]').forEach(button => button.add
 window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 showView(location.hash.slice(1) || 'resumen');
 
+document.querySelectorAll('[data-architecture]').forEach(button => button.addEventListener('click', () => {
+  const selected = button.dataset.architecture;
+  document.querySelectorAll('[data-architecture]').forEach(option => {
+    const active = option.dataset.architecture === selected;
+    option.classList.toggle('active', active);
+    option.setAttribute('aria-pressed', String(active));
+    document.getElementById(`arch-${option.dataset.architecture}`).hidden = !active;
+  });
+}));
+
 function renderCases() {
   document.getElementById('cases').innerHTML = cases.map((item, index) => `
     <article class="case-card">
